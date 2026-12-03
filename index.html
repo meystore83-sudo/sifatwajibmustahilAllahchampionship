@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Allah's Attributes Championship</title>
+    <title>Allah's Attributes Quiz & Championship</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
@@ -13,8 +13,6 @@
             --accent: #F59E0B;
             --bg-dark: #0F172A;
             --gold: #FFD700;
-            --silver: #C0C0C0;
-            --bronze: #CD7F32;
         }
 
         body {
@@ -22,7 +20,6 @@
             background-color: var(--bg-dark);
             color: white;
             overflow-x: hidden;
-            /* Islamic Geometric-inspired subtle background */
             background-image: 
                 radial-gradient(circle at 50% 0%, #1e293b 0%, transparent 70%),
                 radial-gradient(circle at 10% 100%, #3730a3 0%, transparent 50%),
@@ -51,15 +48,11 @@
             box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.5);
             background: linear-gradient(135deg, #6366F1, var(--primary));
         }
-        .btn-game:active {
-            transform: translateY(1px);
-        }
 
         .text-glow {
             text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px var(--accent);
         }
 
-        /* 30 Box Grid Styles */
         .box-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -102,16 +95,15 @@
             box-shadow: none;
         }
         .challenge-box.used::after {
-            content: 'USED';
+            content: 'SELESAI';
             position: absolute;
-            font-size: 1rem;
-            color: #EF4444;
+            font-size: 0.8rem;
+            color: #10B981;
             transform: rotate(-45deg);
             font-weight: 900;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
         }
 
-        /* Animations */
         @keyframes popIn {
             0% { transform: scale(0.8); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
@@ -119,16 +111,7 @@
         .animate-pop-in {
             animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
-        
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 15px var(--accent); }
-            50% { box-shadow: 0 0 30px var(--accent), 0 0 10px white; }
-        }
-        .animate-glow {
-            animation: pulse-glow 2s infinite;
-        }
 
-        /* Confetti Canvas */
         #confetti-canvas {
             position: fixed;
             top: 0;
@@ -139,132 +122,138 @@
             z-index: 9999;
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0F172A; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
         .hidden-screen { display: none !important; }
     </style>
 </head>
 <body class="flex flex-col">
 
-    <!-- GLOBAL SCOREBOARD & HEADER -->
-    <header class="fixed top-0 left-0 w-full z-40 glass-panel border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 py-2 flex flex-col md:flex-row justify-between items-center gap-2">
-            <div class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-200 tracking-wider">
-                🏆 CHAMPIONSHIP
+    <!-- HEADER / GLOBAL SCOREBOARD -->
+    <header id="app-header" class="fixed top-0 left-0 w-full z-40 glass-panel border-b border-white/10 hidden">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center gap-2">
+            <div id="player-info-display" class="text-sm font-bold text-yellow-400">
+                MODE: -
             </div>
             
-            <!-- Scores -->
-            <div class="flex gap-4 md:gap-8 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 justify-center">
-                <div class="text-center">
-                    <div class="text-xs text-slate-400 font-bold">KELOMPOK 1</div>
-                    <div class="text-2xl font-black text-white" id="score-team-1">0</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-xs text-slate-400 font-bold">KELOMPOK 2</div>
-                    <div class="text-2xl font-black text-white" id="score-team-2">0</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-xs text-slate-400 font-bold">KELOMPOK 3</div>
-                    <div class="text-2xl font-black text-white" id="score-team-3">0</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-xs text-slate-400 font-bold">KELOMPOK 4</div>
-                    <div class="text-2xl font-black text-white" id="score-team-4">0</div>
-                </div>
+            <!-- Championship Header Scores -->
+            <div id="championship-scores" class="hidden flex gap-4 md:gap-8 overflow-x-auto justify-center">
+                <div class="text-center"><div class="text-xs text-slate-400 font-bold">K-1</div><div class="text-xl font-black text-white" id="score-team-1">0</div></div>
+                <div class="text-center"><div class="text-xs text-slate-400 font-bold">K-2</div><div class="text-xl font-black text-white" id="score-team-2">0</div></div>
+                <div class="text-center"><div class="text-xs text-slate-400 font-bold">K-3</div><div class="text-xl font-black text-white" id="score-team-3">0</div></div>
+                <div class="text-center"><div class="text-xs text-slate-400 font-bold">K-4</div><div class="text-xl font-black text-white" id="score-team-4">0</div></div>
             </div>
 
-            <!-- Admin Toggle -->
+            <!-- Single Player / Group Standalone Score -->
+            <div id="single-score-display" class="text-right">
+                <span class="text-xs text-slate-400 font-bold block">SKOR SAAT INI</span>
+                <span id="player-score" class="text-2xl font-black text-green-400">0</span>
+            </div>
+
             <button onclick="toggleAdminPanel()" class="bg-white/10 hover:bg-white/20 p-2 rounded-lg text-sm font-bold transition-colors">
-                ⚙️ CONTROL
+                ⚙️ DASHBOARD GURU
             </button>
         </div>
 
-        <!-- Admin Control Panel (Hidden by default) -->
-        <div id="admin-panel" class="hidden border-t border-white/10 bg-slate-900/90 p-4">
+        <!-- Admin Control Panel -->
+        <div id="admin-panel" class="hidden border-t border-white/10 bg-slate-900/95 p-4">
             <div class="max-w-7xl mx-auto">
-                <h3 class="text-yellow-400 font-bold mb-2">MANUAL SCORE CONTROL</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <!-- Team 1 Controls -->
-                    <div class="bg-slate-800 p-2 rounded border border-slate-700">
-                        <div class="text-sm font-bold mb-1">K-1</div>
-                        <div class="flex gap-1 flex-wrap">
-                            <button onclick="addScore(0, 10)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+10</button>
-                            <button onclick="addScore(0, 20)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+20</button>
-                            <button onclick="addScore(0, 30)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+30</button>
-                            <button onclick="addScore(0, -10)" class="bg-red-600/80 hover:bg-red-600 px-2 py-1 rounded text-xs font-bold">-10</button>
-                        </div>
-                    </div>
-                    <!-- Team 2 Controls -->
-                    <div class="bg-slate-800 p-2 rounded border border-slate-700">
-                        <div class="text-sm font-bold mb-1">K-2</div>
-                        <div class="flex gap-1 flex-wrap">
-                            <button onclick="addScore(1, 10)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+10</button>
-                            <button onclick="addScore(1, 20)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+20</button>
-                            <button onclick="addScore(1, 30)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+30</button>
-                            <button onclick="addScore(1, -10)" class="bg-red-600/80 hover:bg-red-600 px-2 py-1 rounded text-xs font-bold">-10</button>
-                        </div>
-                    </div>
-                    <!-- Team 3 Controls -->
-                    <div class="bg-slate-800 p-2 rounded border border-slate-700">
-                        <div class="text-sm font-bold mb-1">K-3</div>
-                        <div class="flex gap-1 flex-wrap">
-                            <button onclick="addScore(2, 10)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+10</button>
-                            <button onclick="addScore(2, 20)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+20</button>
-                            <button onclick="addScore(2, 30)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+30</button>
-                            <button onclick="addScore(2, -10)" class="bg-red-600/80 hover:bg-red-600 px-2 py-1 rounded text-xs font-bold">-10</button>
-                        </div>
-                    </div>
-                    <!-- Team 4 Controls -->
-                    <div class="bg-slate-800 p-2 rounded border border-slate-700">
-                        <div class="text-sm font-bold mb-1">K-4</div>
-                        <div class="flex gap-1 flex-wrap">
-                            <button onclick="addScore(3, 10)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+10</button>
-                            <button onclick="addScore(3, 20)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+20</button>
-                            <button onclick="addScore(3, 30)" class="bg-green-600/80 hover:bg-green-600 px-2 py-1 rounded text-xs font-bold">+30</button>
-                            <button onclick="addScore(3, -10)" class="bg-red-600/80 hover:bg-red-600 px-2 py-1 rounded text-xs font-bold">-10</button>
-                        </div>
-                    </div>
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-yellow-400 font-bold text-lg">⚙️ DASHBOARD GURU & CONTROL</h3>
+                    <button onclick="toggleAdminPanel()" class="bg-rose-600 px-3 py-1 rounded text-xs font-bold">TUTUP</button>
                 </div>
-                <div class="mt-4 flex gap-4">
-                    <button onclick="resetScores()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded font-bold text-sm">RESET ALL SCORES</button>
-                    <button onclick="toggleAdminPanel()" class="bg-slate-600 hover:bg-slate-700 px-4 py-2 rounded font-bold text-sm">CLOSE PANEL</button>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <h4 class="font-bold text-indigo-400 mb-2">Kontrol Manual Skor (Mode Championship)</h4>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addScore(0, 10)" class="bg-slate-700 hover:bg-slate-600 p-2 rounded text-xs">K-1 (+10)</button>
+                            <button onclick="addScore(1, 10)" class="bg-slate-700 hover:bg-slate-600 p-2 rounded text-xs">K-2 (+10)</button>
+                            <button onclick="addScore(2, 10)" class="bg-slate-700 hover:bg-slate-600 p-2 rounded text-xs">K-3 (+10)</button>
+                            <button onclick="addScore(3, 10)" class="bg-slate-700 hover:bg-slate-600 p-2 rounded text-xs">K-4 (+10)</button>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <h4 class="font-bold text-indigo-400 mb-2">Manajemen Data Hasil Siswa</h4>
+                        <div class="flex gap-2">
+                            <button onclick="showDashboardData()" class="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded text-xs font-bold">LIHAT DAFTAR NILAI</button>
+                            <button onclick="clearAllData()" class="bg-rose-600 hover:bg-rose-500 px-4 py-2 rounded text-xs font-bold">HAPUS SELURUH REKAP</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT AREA -->
-    <main class="flex-grow pt-24 pb-20 px-4 w-full max-w-7xl mx-auto flex flex-col items-center justify-center relative z-10">
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow pt-8 pb-20 px-4 w-full max-w-7xl mx-auto flex flex-col items-center justify-center relative z-10">
 
-        <!-- SCREEN: HOME -->
+        <!-- SCREEN: BERANDA & PILIH MODE -->
         <section id="screen-home" class="w-full text-center flex flex-col items-center justify-center animate-pop-in">
-            <div class="glass-panel p-8 md:p-16 rounded-3xl w-full max-w-4xl relative overflow-hidden">
-                <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
-                <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-rose-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
-                
-                <h2 class="text-2xl md:text-3xl text-yellow-400 font-bold tracking-widest mb-2 uppercase text-glow">Akidah Akhlak Kelas X</h2>
-                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight text-white">
+            <div class="glass-panel p-8 md:p-12 rounded-3xl w-full max-w-4xl relative overflow-hidden">
+                <h2 class="text-xl md:text-2xl text-yellow-400 font-bold tracking-widest mb-2 uppercase text-glow">Akidah Akhlak Kelas X</h2>
+                <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight text-white">
                     ALLAH'S ATTRIBUTES <br> 
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-600">CHAMPIONSHIP</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-600">CHAMPIONSHIP & QUIZ</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-indigo-200 mb-10 font-medium">
-                    Petualangan Menaklukkan Sifat Wajib & Sifat Mustahil Allah Swt.
-                </p>
                 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 text-sm font-bold">
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/20">🏆 4 KELOMPOK</div>
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/20">⚡ 2 FASE</div>
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/20">🧠 MEMORY & 30 BOX</div>
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/20">🏆 FINAL SCOREBOARD</div>
+                <p class="text-slate-300 mb-8 font-medium">Pilih Mode Permainan</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
+                    <button onclick="selectPlayMode('individuu')" class="glass-panel p-6 rounded-2xl hover:border-yellow-400 text-left transition transform hover:scale-105">
+                        <div class="text-3xl mb-2">👤</div>
+                        <div class="text-xl font-bold text-yellow-400">MODE INDIVIDU</div>
+                        <div class="text-xs text-slate-400">Main sendiri di HP masing-masing dengan input Nama & Kelas. Nilai tersimpan ke Rekap Guru.</div>
+                    </button>
+                    <button onclick="selectPlayMode('kelompok')" class="glass-panel p-6 rounded-2xl hover:border-yellow-400 text-left transition transform hover:scale-105">
+                        <div class="text-3xl mb-2">👥</div>
+                        <div class="text-xl font-bold text-indigo-400">MODE KELOMPOK</div>
+                        <div class="text-xs text-slate-400">Bisa dipilih untuk pengerjaan per HP kelompok atau Mode Championship Interaktif (Proyektor).</div>
+                    </button>
                 </div>
 
-                <button onclick="initAudio(); navigate('screen-phase1')" class="btn-game text-2xl px-12 py-6 rounded-full shadow-2xl animate-glow">
-                    START CHAMPIONSHIP
+                <button onclick="toggleAdminPanel()" class="bg-slate-800 hover:bg-slate-700 text-xs px-4 py-2 rounded-lg text-slate-300">
+                    📊 Masuk Dashboard / Rekap Nilai Guru
                 </button>
+            </div>
+        </section>
+
+        <!-- SCREEN: REGISTRASI SISWA / KELOMPOK -->
+        <section id="screen-register" class="w-full max-w-lg hidden-screen animate-pop-in">
+            <div class="glass-panel p-8 rounded-3xl text-center">
+                <h2 id="reg-title" class="text-2xl font-black text-yellow-400 mb-6">IDENTITAS PESERTA</h2>
+                
+                <div id="form-individuu" class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-left text-xs font-bold text-slate-400 mb-1">NAMA LENGKAP SISWA</label>
+                        <input type="text" id="reg-student-name" placeholder="Masukkan nama lengkap..." class="w-full bg-slate-800 border border-slate-600 rounded-xl p-3 text-white focus:outline-none focus:border-yellow-400">
+                    </div>
+                    <div>
+                        <label class="block text-left text-xs font-bold text-slate-400 mb-1">KELAS</label>
+                        <input type="text" id="reg-student-class" placeholder="Contoh: X.1 / X-IPA..." class="w-full bg-slate-800 border border-slate-600 rounded-xl p-3 text-white focus:outline-none focus:border-yellow-400">
+                    </div>
+                </div>
+
+                <div id="form-kelompok" class="hidden space-y-4 mb-6">
+                    <div>
+                        <label class="block text-left text-xs font-bold text-slate-400 mb-1">PILIH SUB-MODE KELOMPOK</label>
+                        <select id="group-submode" onchange="toggleGroupSubmodeUI()" class="w-full bg-slate-800 border border-slate-600 rounded-xl p-3 text-white focus:outline-none focus:border-yellow-400">
+                            <option value="biasa">Mode Biasa (Dikerjakan di HP Kelompok)</option>
+                            <option value="championship">Mode Championship (Proyektor / Cepat Tepat 4 Kelompok)</option>
+                        </select>
+                    </div>
+                    <div id="group-name-container">
+                        <label class="block text-left text-xs font-bold text-slate-400 mb-1">NAMA KELOMPOK</label>
+                        <input type="text" id="reg-group-name" placeholder="Contoh: Kelompok 1 / Tim Al-Farabi..." class="w-full bg-slate-800 border border-slate-600 rounded-xl p-3 text-white focus:outline-none focus:border-yellow-400">
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="navigate('screen-home')" class="w-1/3 bg-slate-700 hover:bg-slate-600 py-3 rounded-xl font-bold">BATAL</button>
+                    <button onclick="confirmRegistration()" class="w-2/3 btn-game py-3 rounded-xl font-bold">MULAI MAIN</button>
+                </div>
             </div>
         </section>
 
@@ -274,8 +263,7 @@
                 <span class="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm font-bold tracking-widest mb-2 inline-block">FASE 1</span>
                 <h2 class="text-3xl md:text-4xl font-black text-yellow-400 mb-2">THE MEMORY CHALLENGE</h2>
                 <p class="text-sm md:text-base text-slate-300 max-w-3xl mx-auto">
-                    Perhatikan baik-baik! 10 kotak akan terbuka selama 15 detik. Hafalkan urutannya beserta artinya.
-                    Setelah tertutup, kelompok yang paling cepat maju memiliki 60 detik untuk menyusun kembali. (Ronde <span id="round-indicator">1/3</span>)
+                    Hafalkan 10 kotak sifat & artinya selama 15 detik. Setelah tertutup, susun kembali posisi kartu dengan tepat! (Ronde <span id="round-indicator">1/3</span>)
                 </p>
             </div>
 
@@ -287,15 +275,9 @@
                     <div id="memory-timer" class="text-5xl font-black text-rose-500 hidden mx-auto">15</div>
                 </div>
 
-                <!-- Drop zones grid -->
-                <div id="memory-grid" class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4 mb-6">
-                    <!-- Cards injected by JS -->
-                </div>
+                <div id="memory-grid" class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4 mb-6"></div>
 
-                <!-- Draggable choices -->
-                <div id="draggable-container" class="grid grid-cols-2 md:grid-cols-5 gap-2 min-h-[80px] p-4 bg-slate-800/50 rounded-xl border-2 border-dashed border-slate-600 hidden" ondrop="drop(event)" ondragover="allowDrop(event)">
-                    <!-- Items injected by JS -->
-                </div>
+                <div id="draggable-container" class="grid grid-cols-2 md:grid-cols-5 gap-2 min-h-[80px] p-4 bg-slate-800/50 rounded-xl border-2 border-dashed border-slate-600 hidden" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
 
                 <div id="memory-controls" class="hidden text-center mt-6">
                     <div id="p1-answer-timer" class="text-2xl font-bold text-rose-500 mb-4">WAKTU MENJAWAB: 60s</div>
@@ -308,124 +290,140 @@
 
         <!-- SCREEN: PHASE 2 (30 BOX) -->
         <section id="screen-phase2" class="w-full flex flex-col items-center hidden-screen animate-pop-in">
-            <div class="text-center mb-8">
-                <span class="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm font-bold tracking-widest mb-4 inline-block">FASE 2</span>
-                <h2 class="text-4xl md:text-5xl font-black text-yellow-400 mb-2">30 BOX CHALLENGE</h2>
-                <p class="text-lg text-slate-300 max-w-2xl mx-auto">
-                    Buka Kotak. Baca Kasus. Tebak Sifatnya!
-                </p>
+            <div class="text-center mb-6">
+                <span class="bg-indigo-600 text-white px-4 py-1 rounded-full text-sm font-bold tracking-widest mb-2 inline-block">FASE 2</span>
+                <h2 class="text-3xl md:text-5xl font-black text-yellow-400 mb-2">30 BOX CHALLENGE</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">Pilih Kotak -> Baca Kasus -> Tebak Nama Sifat Allah Swt.</p>
             </div>
 
             <div class="glass-panel p-6 md:p-8 rounded-3xl w-full max-w-5xl">
-                <div id="box-grid" class="box-grid">
-                    <!-- 30 boxes injected by JS -->
-                </div>
+                <div id="box-grid" class="box-grid"></div>
                 
                 <div class="mt-8 text-center">
-                    <button onclick="navigate('screen-final')" class="bg-indigo-600 hover:bg-indigo-700 px-8 py-4 rounded-xl font-bold text-white text-xl transition-all shadow-lg">
-                        LANJUT FINAL SCOREBOARD ➔
+                    <button onclick="finishGameSession()" class="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-xl font-bold text-white text-xl transition-all shadow-lg">
+                        SELESAIKAN GAME & SIMPAN NILAI ➔
                     </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN: REKAP / DASHBOARD GURU -->
+        <section id="screen-dashboard" class="w-full max-w-5xl hidden-screen animate-pop-in">
+            <div class="glass-panel p-6 md:p-8 rounded-3xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl md:text-3xl font-black text-yellow-400">📊 REKAP HASIL & NILAI SISWA</h2>
+                    <button onclick="navigate('screen-home')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-xl text-sm font-bold">KEMBALI</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-indigo-300">
+                                <th class="p-3">TANGGAL</th>
+                                <th class="p-3">MODE</th>
+                                <th class="p-3">NAMA / KELOMPOK</th>
+                                <th class="p-3">KELAS</th>
+                                <th class="p-3 text-right">SKOR AKHIR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-table-body" class="divide-y divide-slate-800 text-sm">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
         <!-- SCREEN: FINAL SCOREBOARD -->
         <section id="screen-final" class="w-full flex flex-col items-center hidden-screen animate-pop-in min-h-[70vh] justify-center">
-            <h2 class="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 mb-12 text-glow text-center">
-                🏆 FINAL SCOREBOARD 🏆
+            <h2 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 mb-8 text-glow text-center">
+                🏆 PERMAINAN SELESAI 🏆
             </h2>
 
-            <div id="podium-container" class="flex items-end justify-center gap-2 md:gap-6 h-80 w-full max-w-4xl mx-auto mb-12">
-                <!-- Podium injected by JS -->
+            <div id="final-summary-box" class="glass-panel p-8 rounded-3xl text-center max-w-xl w-full mb-8">
+                <div class="text-slate-400 text-sm font-bold mb-1">SKOR AKHIR ANDA</div>
+                <div id="final-score-val" class="text-6xl font-black text-yellow-400 text-glow mb-4">0</div>
+                <div id="final-player-name" class="text-xl font-bold text-white"></div>
             </div>
 
-            <button onclick="navigate('screen-home')" class="bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-xl font-bold transition-all">
-                🏠 KEMBALI KE BERANDA
-            </button>
+            <div id="podium-container" class="flex items-end justify-center gap-2 md:gap-6 h-72 w-full max-w-4xl mx-auto mb-12 hidden"></div>
+
+            <div class="flex gap-4">
+                <button onclick="navigate('screen-home')" class="bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-xl font-bold">🏠 BERANDA</button>
+                <button onclick="navigate('screen-dashboard')" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-xl font-bold">📊 LIHAT REKAP NILAI</button>
+            </div>
         </section>
 
     </main>
 
-    <!-- FOOTER NAVIGATION -->
-    <footer class="fixed bottom-0 left-0 w-full glass-panel border-t border-white/10 z-40">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-center gap-2 md:gap-4 overflow-x-auto">
-            <button onclick="navigate('screen-home')" class="nav-btn bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold whitespace-nowrap">🏠 HOME</button>
-            <button onclick="navigate('screen-phase1')" class="nav-btn bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold whitespace-nowrap">🧠 FASE 1</button>
-            <button onclick="navigate('screen-phase2')" class="nav-btn bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold whitespace-nowrap">🎯 FASE 2</button>
-            <button onclick="navigate('screen-final')" class="nav-btn bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold whitespace-nowrap">📊 FINAL</button>
+    <!-- FOOTER NAV -->
+    <footer id="app-footer" class="fixed bottom-0 left-0 w-full glass-panel border-t border-white/10 z-40 hidden">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-center gap-2 md:gap-4">
+            <button onclick="navigate('screen-home')" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold">🏠 HOME</button>
+            <button onclick="navigate('screen-phase1')" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold">🧠 FASE 1</button>
+            <button onclick="navigate('screen-phase2')" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold">🎯 FASE 2</button>
+            <button onclick="navigate('screen-dashboard')" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-bold">📊 REKAP</button>
         </div>
     </footer>
 
-    <!-- GLOBAL MODALS -->
-    
-    <!-- Phase 2 Question Modal -->
+    <!-- MODAL SOAL FASE 2 -->
     <div id="modal-q" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-slate-900 border-2 border-indigo-500 rounded-3xl p-6 md:p-10 w-full max-w-3xl relative shadow-[0_0_50px_rgba(79,70,229,0.3)]">
+        <div class="bg-slate-900 border-2 border-indigo-500 rounded-3xl p-6 md:p-10 w-full max-w-3xl relative">
             <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white px-6 py-2 rounded-full font-black text-xl border-4 border-slate-900">
                 KOTAK <span id="modal-q-number">01</span>
             </div>
             
             <div class="mt-4 mb-8">
-                <p id="modal-q-text" class="text-2xl md:text-4xl text-center font-bold leading-tight text-white"></p>
+                <p id="modal-q-text" class="text-xl md:text-3xl text-center font-bold leading-tight text-white"></p>
             </div>
 
-            <!-- Student Input Area -->
             <div id="modal-q-student-area" class="mb-8 text-center">
                 <input type="text" id="modal-q-input" placeholder="Ketik nama sifat di sini..." class="w-full md:w-2/3 bg-slate-800 border-2 border-slate-600 rounded-xl px-6 py-4 text-2xl text-center font-bold text-yellow-400 focus:outline-none focus:border-yellow-400 mb-4 uppercase">
-                <button onclick="checkPhase2Answer()" class="w-full md:w-2/3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-black text-2xl py-4 rounded-xl shadow-lg transition transform hover:scale-105">
+                <button onclick="checkPhase2Answer()" class="w-full md:w-2/3 bg-green-600 hover:bg-green-500 text-white font-black text-xl py-4 rounded-xl shadow-lg">
                     SUBMIT JAWABAN
                 </button>
             </div>
 
-            <!-- Result Feedback -->
             <div id="modal-q-feedback" class="hidden text-center mb-8">
                 <div id="feedback-icon" class="text-6xl mb-4"></div>
                 <h3 id="feedback-text" class="text-4xl font-black mb-2"></h3>
                 <p class="text-xl text-slate-300">Jawaban yang benar:</p>
-                <p id="feedback-correct-answer" class="text-4xl font-black text-yellow-400 text-glow mt-2 blur-sm cursor-pointer hover:blur-none transition-all duration-500" onclick="this.classList.remove('blur-sm')">(Klik untuk melihat)</p>
+                <p id="feedback-correct-answer" class="text-3xl font-black text-yellow-400 text-glow mt-2 blur-sm cursor-pointer hover:blur-none" onclick="this.classList.remove('blur-sm')">(Klik untuk melihat)</p>
             </div>
 
-            <!-- Teacher Controls -->
             <div id="modal-q-controls" class="border-t border-slate-700 pt-6 mt-6">
-                <button onclick="closeModalQ(false)" class="w-full bg-slate-700 hover:bg-slate-600 py-3 rounded font-bold text-lg mb-2">
-                    TUTUP & LEWATI SOAL (TANPA POIN)
-                </button>
-                <button onclick="closeModalQ(true)" class="w-full bg-transparent text-slate-500 hover:text-white py-2 rounded font-bold text-sm underline">
-                    BATAL (KEMBALI KE LAYAR)
-                </button>
+                <button onclick="closeModalQ(false)" class="w-full bg-slate-700 hover:bg-slate-600 py-3 rounded font-bold text-lg mb-2">LEWATI SOAL</button>
             </div>
         </div>
     </div>
 
-    <!-- Alert Modal -->
+    <!-- MODAL ALERT -->
     <div id="modal-alert" class="fixed inset-0 bg-black/80 z-[100] hidden flex items-center justify-center p-4">
-        <div class="bg-slate-800 border border-slate-600 rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
+        <div class="bg-slate-800 border border-slate-600 rounded-2xl p-8 max-w-sm w-full text-center">
             <h3 id="alert-title" class="text-2xl font-bold text-white mb-2">Pemberitahuan</h3>
             <p id="alert-message" class="text-slate-300 mb-6"></p>
             <button onclick="closeAlert()" class="bg-indigo-600 hover:bg-indigo-500 w-full py-3 rounded-xl font-bold text-white">OK</button>
         </div>
     </div>
 
-    <!-- Modal Who Answers -->
-    <div id="modal-who-answers" class="fixed inset-0 bg-black/90 z-[90] hidden flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-slate-900 border-2 border-yellow-500 rounded-3xl p-6 md:p-10 w-full max-w-xl text-center shadow-[0_0_50px_rgba(234,179,8,0.3)] animate-pop-in">
-            <h2 class="text-3xl md:text-4xl font-black text-yellow-400 mb-2">SIAPA YANG MENJAWAB?</h2>
-            <p class="text-slate-300 mb-8 text-lg">Pilih kelompok yang akan menjawab!</p>
+    <!-- MODAL WHO ANSWERS (MODE CHAMPIONSHIP ONLY) -->
+    <div id="modal-who-answers" class="fixed inset-0 bg-black/90 z-[90] hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-yellow-500 rounded-3xl p-6 w-full max-w-xl text-center">
+            <h2 class="text-3xl font-black text-yellow-400 mb-2">SIAPA YANG MENJAWAB?</h2>
+            <p class="text-slate-300 mb-6">Pilih kelompok yang akan menjawab!</p>
             <div class="grid grid-cols-2 gap-4">
-                <button onclick="selectTeamForWhoAnswers(0)" class="bg-indigo-600 hover:bg-indigo-500 py-6 rounded-xl font-black text-2xl shadow-lg hover:scale-105 transition">KLP 1</button>
-                <button onclick="selectTeamForWhoAnswers(1)" class="bg-rose-600 hover:bg-rose-500 py-6 rounded-xl font-black text-2xl shadow-lg hover:scale-105 transition">KLP 2</button>
-                <button onclick="selectTeamForWhoAnswers(2)" class="bg-emerald-600 hover:bg-emerald-500 py-6 rounded-xl font-black text-2xl shadow-lg hover:scale-105 transition">KLP 3</button>
-                <button onclick="selectTeamForWhoAnswers(3)" class="bg-amber-600 hover:bg-amber-500 py-6 rounded-xl font-black text-2xl shadow-lg hover:scale-105 transition">KLP 4</button>
+                <button onclick="selectTeamForWhoAnswers(0)" class="bg-indigo-600 py-4 rounded-xl font-black text-xl">KLP 1</button>
+                <button onclick="selectTeamForWhoAnswers(1)" class="bg-rose-600 py-4 rounded-xl font-black text-xl">KLP 2</button>
+                <button onclick="selectTeamForWhoAnswers(2)" class="bg-emerald-600 py-4 rounded-xl font-black text-xl">KLP 3</button>
+                <button onclick="selectTeamForWhoAnswers(3)" class="bg-amber-600 py-4 rounded-xl font-black text-xl">KLP 4</button>
             </div>
-            <button onclick="cancelWhoAnswers()" class="mt-6 text-slate-400 hover:text-white underline">Batal</button>
         </div>
     </div>
 
     <canvas id="confetti-canvas"></canvas>
 
     <script>
-        // --- DATA DEFINITIONS ---
-
+        // --- BANK SOAL ---
         const attributesBank = [
             { name: "Wujud", meaning: "Ada" },
             { name: "Qidam", meaning: "Terdahulu" },
@@ -489,26 +487,24 @@
         ];
 
         // --- GLOBAL STATE ---
-        let scores = [0, 0, 0, 0];
-        let currentScreen = 'screen-home';
-        
-        // Phase 1 State
+        let mainMode = 'individuu'; // 'individuu' atau 'kelompok'
+        let subMode = 'biasa'; // 'biasa' atau 'championship'
+        let playerData = { name: '', class: '', score: 0 };
+        let scores = [0, 0, 0, 0]; // Skor 4 Kelompok (Championship)
+
         let memoryTimer;
         let p1CurrentSequence = [];
         let p1RoundCount = 1;
         let p1ActiveTeam = null;
         let p1AnswerInterval;
 
-        // Phase 2 State
         let p2UsedBoxes = new Set();
         let p2CurrentBox = null;
 
         // --- AUDIO SYSTEM ---
         let audioCtx;
         function initAudio() {
-            if(!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
+            if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             if(audioCtx.state === 'suspended') audioCtx.resume();
         }
 
@@ -516,48 +512,123 @@
             if(!audioCtx) return;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(1000, audioCtx.currentTime);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = 'sine'; osc.frequency.setValueAtTime(1000, audioCtx.currentTime);
             gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.1);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
         }
 
         function playCorrect() {
             if(!audioCtx) return;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime);
             osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.2);
             gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.5);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
         }
 
         function playWrong() {
             if(!audioCtx) return;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            osc.type = 'sawtooth'; osc.connect(gain); gain.connect(audioCtx.destination);
             osc.frequency.setValueAtTime(150, audioCtx.currentTime);
             osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3);
             gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.3);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.3);
         }
 
-        // --- CORE FUNCTIONS ---
+        // --- CORE NAV & REGISTRATION ---
+        function selectPlayMode(mode) {
+            mainMode = mode;
+            document.getElementById('reg-title').innerText = mode === 'individuu' ? 'IDENTITAS SISWA' : 'IDENTITAS KELOMPOK';
+            if(mode === 'individuu') {
+                document.getElementById('form-individuu').classList.remove('hidden');
+                document.getElementById('form-kelompok').classList.add('hidden');
+            } else {
+                document.getElementById('form-individuu').classList.add('hidden');
+                document.getElementById('form-kelompok').classList.remove('hidden');
+            }
+            navigate('screen-register');
+        }
+
+        function toggleGroupSubmodeUI() {
+            subMode = document.getElementById('group-submode').value;
+            if(subMode === 'championship') {
+                document.getElementById('group-name-container').classList.add('hidden');
+            } else {
+                document.getElementById('group-name-container').classList.remove('hidden');
+            }
+        }
+
+        function confirmRegistration() {
+            initAudio();
+            if(mainMode === 'individuu') {
+                const name = document.getElementById('reg-student-name').value.trim();
+                const cls = document.getElementById('reg-student-class').value.trim();
+                if(!name || !cls) {
+                    customAlert("Lengkapi Data", "Silakan isi nama lengkap dan kelas.");
+                    return;
+                }
+                playerData = { name: name, class: cls, score: 0 };
+            } else {
+                subMode = document.getElementById('group-submode').value;
+                if(subMode === 'biasa') {
+                    const gName = document.getElementById('reg-group-name').value.trim();
+                    if(!gName) {
+                        customAlert("Lengkapi Data", "Silakan masukkan nama kelompok.");
+                        return;
+                    }
+                    playerData = { name: gName, class: 'Kelompok (HP)', score: 0 };
+                } else {
+                    playerData = { name: 'Championship Mode', class: 'Kelompok (Proyektor)', score: 0 };
+                }
+            }
+
+            setupAppHeader();
+            navigate('screen-phase1');
+        }
+
+        function setupAppHeader() {
+            document.getElementById('app-header').classList.remove('hidden');
+            document.getElementById('app-footer').classList.remove('hidden');
+            
+            const info = document.getElementById('player-info-display');
+            const champScores = document.getElementById('championship-scores');
+            const singleScore = document.getElementById('single-score-display');
+
+            if(mainMode === 'kelompok' && subMode === 'championship') {
+                info.innerText = `MODE: CHAMPIONSHIP (PROYEKTOR)`;
+                champScores.classList.remove('hidden');
+                singleScore.classList.add('hidden');
+            } else {
+                info.innerText = `${playerData.name} (${playerData.class})`;
+                champScores.classList.add('hidden');
+                singleScore.classList.remove('hidden');
+                updateSinglePlayerScore(0);
+            }
+        }
+
+        function updateSinglePlayerScore(amount) {
+            playerData.score += amount;
+            if(playerData.score < 0) playerData.score = 0;
+            document.getElementById('player-score').innerText = playerData.score;
+        }
+
+        function navigate(screenId) {
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden-screen'));
+            document.getElementById(screenId).classList.remove('hidden-screen');
+            window.scrollTo(0,0);
+            if(screenId === 'screen-final') buildFinalScreen();
+            if(screenId === 'screen-dashboard') renderDashboardTable();
+        }
+
+        // --- ALERT & PROMPT MODALS ---
         let alertCloseCallback = null;
         function customAlert(title, message, callback = null) {
             document.getElementById('alert-title').innerText = title;
@@ -567,45 +638,25 @@
         }
         function closeAlert() {
             document.getElementById('modal-alert').classList.add('hidden');
-            if(alertCloseCallback) {
-                alertCloseCallback();
-                alertCloseCallback = null;
-            }
+            if(alertCloseCallback) { alertCloseCallback(); alertCloseCallback = null; }
         }
 
         let currentWhoAnswersCallback = null;
         function openWhoAnswers(callback) {
-            currentWhoAnswersCallback = callback;
-            document.getElementById('modal-who-answers').classList.remove('hidden');
-        }
-        
-        function selectTeamForWhoAnswers(teamIndex) {
-            document.getElementById('modal-who-answers').classList.add('hidden');
-            if(currentWhoAnswersCallback) {
-                currentWhoAnswersCallback(teamIndex);
-                currentWhoAnswersCallback = null;
+            if(mainMode === 'kelompok' && subMode === 'championship') {
+                currentWhoAnswersCallback = callback;
+                document.getElementById('modal-who-answers').classList.remove('hidden');
+            } else {
+                callback(0); // Auto pick 0 for Single Player / Regular mode
             }
         }
-
-        function cancelWhoAnswers() {
+        function selectTeamForWhoAnswers(teamIndex) {
             document.getElementById('modal-who-answers').classList.add('hidden');
-            currentWhoAnswersCallback = null;
+            if(currentWhoAnswersCallback) { currentWhoAnswersCallback(teamIndex); currentWhoAnswersCallback = null; }
         }
 
         function toggleAdminPanel() {
-            const panel = document.getElementById('admin-panel');
-            panel.classList.toggle('hidden');
-        }
-
-        function updateScoreDisplay() {
-            for(let i=0; i<4; i++) {
-                const el = document.getElementById(`score-team-${i+1}`);
-                el.innerText = scores[i];
-                el.classList.remove('scale-150', 'text-green-400');
-                void el.offsetWidth;
-                el.classList.add('scale-150', 'text-green-400', 'transition-all', 'duration-300');
-                setTimeout(() => el.classList.remove('scale-150', 'text-green-400'), 300);
-            }
+            document.getElementById('admin-panel').classList.toggle('hidden');
         }
 
         function addScore(teamIndex, amount) {
@@ -614,33 +665,15 @@
             updateScoreDisplay();
         }
 
-        function resetScores() {
-            scores = [0, 0, 0, 0];
-            updateScoreDisplay();
-            p2UsedBoxes.clear();
-            renderBoxGrid();
-            customAlert("Reset Berhasil", "Semua skor dan progres telah direset.");
-            toggleAdminPanel();
-        }
-
-        function navigate(screenId) {
-            document.querySelectorAll('main > section').forEach(sec => {
-                sec.classList.add('hidden-screen');
-            });
-            document.getElementById(screenId).classList.remove('hidden-screen');
-            currentScreen = screenId;
-            window.scrollTo(0,0);
-
-            if(screenId === 'screen-final') buildPodium();
-        }
-
-        // --- PHASE 1 (MEMORY CHALLENGE) LOGIC ---
-        function startMemoryRound() {
-            if (p1RoundCount > 3) {
-                navigate('screen-phase2');
-                return;
+        function updateScoreDisplay() {
+            for(let i=0; i<4; i++) {
+                document.getElementById(`score-team-${i+1}`).innerText = scores[i];
             }
-            
+        }
+
+        // --- FASE 1: MEMORY LOGIC ---
+        function startMemoryRound() {
+            if (p1RoundCount > 3) { navigate('screen-phase2'); return; }
             document.getElementById('round-indicator').innerText = p1RoundCount + "/3";
             
             const grid = document.getElementById('memory-grid');
@@ -659,15 +692,13 @@
                 const dropZone = document.createElement('div');
                 dropZone.className = 'drop-zone glass-panel p-2 rounded-xl flex flex-col items-center justify-center h-28 border-2 border-dashed border-slate-500 bg-slate-800 transition-colors';
                 dropZone.dataset.index = i;
-                dropZone.ondrop = drop;
-                dropZone.ondragover = allowDrop;
+                dropZone.ondrop = drop; dropZone.ondragover = allowDrop;
                 
                 const card = document.createElement('div');
                 card.className = 'drag-item bg-indigo-600 w-full h-full flex flex-col items-center justify-center rounded-lg text-center cursor-move shadow-md select-none border border-indigo-400';
                 card.id = `drag-${i}`;
-                card.draggable = true;
-                card.ondragstart = drag;
-                card.innerHTML = `<span class="font-bold text-sm md:text-base leading-tight px-1">${p1CurrentSequence[i].name}</span><span class="text-xs md:text-sm text-yellow-300 mt-1">(${p1CurrentSequence[i].meaning})</span>`;
+                card.draggable = true; card.ondragstart = drag;
+                card.innerHTML = `<span class="font-bold text-sm leading-tight px-1">${p1CurrentSequence[i].name}</span><span class="text-xs text-yellow-300 mt-1">(${p1CurrentSequence[i].meaning})</span>`;
                 
                 dropZone.appendChild(card);
                 grid.appendChild(dropZone);
@@ -678,7 +709,7 @@
             controls.classList.add('hidden');
             choicesContainer.classList.add('hidden');
 
-            let timeLeft = 15; 
+            let timeLeft = 15;
             timerEl.innerText = timeLeft;
             
             clearInterval(memoryTimer);
@@ -686,19 +717,14 @@
                 playTick();
                 timeLeft--;
                 timerEl.innerText = timeLeft;
-                if(timeLeft <= 5) timerEl.classList.add('animate-pulse', 'text-red-500');
                 
                 if(timeLeft <= 0) {
                     clearInterval(memoryTimer);
                     timerEl.classList.add('hidden');
-                    timerEl.classList.remove('animate-pulse', 'text-red-500');
                     
                     let cards = Array.from(grid.querySelectorAll('.drag-item'));
                     cards.sort(() => 0.5 - Math.random());
-                    
-                    cards.forEach(card => {
-                        choicesContainer.appendChild(card);
-                    });
+                    cards.forEach(card => choicesContainer.appendChild(card));
 
                     choicesContainer.classList.remove('hidden');
                     openWhoAnswers(selectTeamForMemory);
@@ -721,7 +747,7 @@
                 timerEl.innerText = `WAKTU MENJAWAB: ${timeLeft}s`;
                 if(timeLeft <= 0) {
                     clearInterval(p1AnswerInterval);
-                    resetMemoryAttempt("WAKTU HABIS! Berikan kesempatan kepada kelompok yang lain.");
+                    resetMemoryAttempt("WAKTU HABIS!");
                 }
             }, 1000);
         }
@@ -730,35 +756,29 @@
             const grid = document.getElementById('memory-grid');
             const container = document.getElementById('draggable-container');
             grid.querySelectorAll('.drop-zone').forEach(zone => {
-                if(zone.children.length > 0) {
-                    container.appendChild(zone.children[0]);
-                }
+                if(zone.children.length > 0) container.appendChild(zone.children[0]);
             });
-            
             document.getElementById('memory-controls').classList.add('hidden');
             customAlert("BELUM TEPAT!", msg, () => {
-                openWhoAnswers(selectTeamForMemory);
+                if(mainMode === 'kelompok' && subMode === 'championship') openWhoAnswers(selectTeamForMemory);
+                else document.getElementById('memory-controls').classList.remove('hidden');
             });
         }
 
         function allowDrop(ev) { ev.preventDefault(); }
         function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
-
         function drop(ev) {
             ev.preventDefault();
             var data = ev.dataTransfer.getData("text");
             var draggedElement = document.getElementById(data);
-            
             let dropTarget = ev.target;
             while (dropTarget && !dropTarget.classList.contains('drop-zone') && dropTarget.id !== 'draggable-container') {
                 dropTarget = dropTarget.parentElement;
             }
-
             if (dropTarget) {
                 if (dropTarget.classList.contains('drop-zone')) {
-                    if (dropTarget.children.length === 0) {
-                        dropTarget.appendChild(draggedElement);
-                    } else {
+                    if (dropTarget.children.length === 0) dropTarget.appendChild(draggedElement);
+                    else {
                         let existingItem = dropTarget.children[0];
                         draggedElement.parentNode.appendChild(existingItem);
                         dropTarget.appendChild(draggedElement);
@@ -777,35 +797,33 @@
             dropZones.forEach((zone, index) => {
                 if (zone.children.length > 0) {
                     filledCount++;
-                    const item = zone.children[0];
-                    if (item.id !== `drag-${index}`) {
-                        allCorrect = false;
-                    }
-                } else {
-                    allCorrect = false;
-                }
+                    if (zone.children[0].id !== `drag-${index}`) allCorrect = false;
+                } else allCorrect = false;
             });
 
             if (filledCount < 10) {
-                customAlert("Belum Lengkap", "Silakan tarik semua 10 jawaban ke kotak yang tersedia terlebih dahulu!");
+                customAlert("Belum Lengkap", "Silakan tarik semua 10 jawaban ke kotak terlebih dahulu!");
                 return;
             }
 
             if (allCorrect) {
                 playCorrect();
                 clearInterval(p1AnswerInterval);
-                addScore(p1ActiveTeam, 20); // Diubah menjadi 20 poin per ronde benar
-                customAlert("BENAR SEKALI! 🎉", `Luar biasa! Kelompok ${p1ActiveTeam + 1} mendapatkan +20 Poin.`);
+                
+                if(mainMode === 'kelompok' && subMode === 'championship') {
+                    addScore(p1ActiveTeam, 20);
+                    customAlert("BENAR! 🎉", `Kelompok ${p1ActiveTeam + 1} +20 Poin.`);
+                } else {
+                    updateSinglePlayerScore(20);
+                    customAlert("BENAR! 🎉", "Selamat! Anda mendapatkan +20 Poin.");
+                }
                 
                 p1RoundCount++;
                 document.getElementById('memory-controls').classList.add('hidden');
                 document.getElementById('draggable-container').classList.add('hidden');
                 
                 if (p1RoundCount > 3) {
-                    setTimeout(() => {
-                        customAlert("Fase 1 Selesai", "3 Ronde telah dilewati, mari beralih ke Fase 2!");
-                        navigate('screen-phase2');
-                    }, 2000);
+                    setTimeout(() => navigate('screen-phase2'), 1500);
                 } else {
                     document.getElementById('btn-start-memory').innerText = `MULAI RONDE ${p1RoundCount}`;
                     document.getElementById('btn-start-memory').classList.remove('hidden');
@@ -813,22 +831,19 @@
             } else {
                 playWrong();
                 clearInterval(p1AnswerInterval);
-                resetMemoryAttempt("Jawaban salah. Silakan berikan kesempatan kepada kelompok yang lain.");
+                resetMemoryAttempt("Jawaban salah.");
             }
         }
 
-        // --- PHASE 2 (30 BOX CHALLENGE) LOGIC ---
+        // --- FASE 2: 30 BOX LOGIC ---
         function renderBoxGrid() {
             const grid = document.getElementById('box-grid');
             grid.innerHTML = '';
             for(let i=0; i<30; i++) {
                 const box = document.createElement('div');
-                const num = (i+1).toString().padStart(2, '0');
                 box.className = `challenge-box ${p2UsedBoxes.has(i) ? 'used' : ''}`;
-                box.innerText = num;
-                if(!p2UsedBoxes.has(i)) {
-                    box.onclick = () => openBoxModal(i);
-                }
+                box.innerText = (i+1).toString().padStart(2, '0');
+                if(!p2UsedBoxes.has(i)) box.onclick = () => openBoxModal(i);
                 grid.appendChild(box);
             }
         }
@@ -837,14 +852,11 @@
             if(p2UsedBoxes.has(index)) return;
             p2CurrentBox = index;
             
-            const q = phase2Questions[index];
             document.getElementById('modal-q-number').innerText = (index+1).toString().padStart(2, '0');
-            document.getElementById('modal-q-text').innerText = `"${q.q}"`;
-            
+            document.getElementById('modal-q-text').innerText = `"${phase2Questions[index].q}"`;
             document.getElementById('modal-q-input').value = '';
             document.getElementById('modal-q-student-area').classList.remove('hidden');
             document.getElementById('modal-q-feedback').classList.add('hidden');
-            document.getElementById('feedback-correct-answer').classList.add('blur-sm');
             
             document.getElementById('modal-q').classList.remove('hidden');
             document.getElementById('modal-q-input').focus();
@@ -856,63 +868,44 @@
 
         function checkPhase2Answer() {
             const input = document.getElementById('modal-q-input').value;
-            if(!input) {
-                customAlert("Perhatian", "Silakan ketik jawaban terlebih dahulu.");
-                return;
-            }
+            if(!input) { customAlert("Perhatian", "Silakan ketik jawaban terlebih dahulu."); return; }
 
             const correctAns = phase2Questions[p2CurrentBox].a;
             const normInput = normalizeText(input);
             const normCorrect = normalizeText(correctAns);
             
             let isCorrect = (normInput === normCorrect);
-            if(normCorrect === 'mukhalafatu li alhawadisi' || normCorrect === 'mukhalafatuhu li alhawadisi') {
-                isCorrect = normInput.includes('mukhalafat');
-            }
-            if(normCorrect.includes('qiyamuhu binafsihi')) {
-                isCorrect = normInput.includes('qiyam');
-            }
-            if(normCorrect.includes('mumatsalatu')) {
-                isCorrect = normInput.includes('mumatsala');
-            }
+            if(normCorrect.includes('mukhalafat')) isCorrect = normInput.includes('mukhalafat');
+            if(normCorrect.includes('qiyam')) isCorrect = normInput.includes('qiyam');
+            if(normCorrect.includes('mumatsala')) isCorrect = normInput.includes('mumatsala');
 
             openWhoAnswers((teamIdx) => {
                 const feedbackArea = document.getElementById('modal-q-feedback');
                 const studentArea = document.getElementById('modal-q-student-area');
-                const controlsArea = document.getElementById('modal-q-controls');
                 const icon = document.getElementById('feedback-icon');
                 const text = document.getElementById('feedback-text');
-                const correctEl = document.getElementById('feedback-correct-answer');
 
                 studentArea.classList.add('hidden');
-                if (controlsArea) controlsArea.classList.add('hidden');
                 feedbackArea.classList.remove('hidden');
-                correctEl.innerText = correctAns.toUpperCase();
+                document.getElementById('feedback-correct-answer').innerText = correctAns.toUpperCase();
 
                 if(isCorrect) {
                     playCorrect();
-                    icon.innerHTML = '🎉';
-                    text.innerText = 'BENAR! +10 POIN';
-                    text.className = 'text-5xl font-black mb-2 text-green-400 text-glow animate-bounce';
-                    addScore(teamIdx, 10);
+                    icon.innerHTML = '🎉'; text.innerText = 'BENAR! +10 POIN';
+                    text.className = 'text-4xl font-black mb-2 text-green-400';
                     
-                    setTimeout(() => {
-                        closeModalQ(false);
-                        if (controlsArea) controlsArea.classList.remove('hidden');
-                    }, 2500);
-
+                    if(mainMode === 'kelompok' && subMode === 'championship') addScore(teamIdx, 10);
+                    else updateSinglePlayerScore(10);
+                    
+                    setTimeout(() => closeModalQ(false), 2000);
                 } else {
                     playWrong();
-                    icon.innerHTML = '❌';
-                    text.innerText = 'BELUM TEPAT!';
-                    text.className = 'text-5xl font-black mb-2 text-red-500';
-                    
+                    icon.innerHTML = '❌'; text.innerText = 'BELUM TEPAT!';
+                    text.className = 'text-4xl font-black mb-2 text-red-500';
                     setTimeout(() => {
                         feedbackArea.classList.add('hidden');
                         studentArea.classList.remove('hidden');
-                        if (controlsArea) controlsArea.classList.remove('hidden');
-                        document.getElementById('modal-q-input').value = '';
-                    }, 2500);
+                    }, 2000);
                 }
             });
         }
@@ -926,122 +919,142 @@
             p2CurrentBox = null;
         }
 
-        // --- FINAL SCOREBOARD & CONFETTI ---
-        function buildPodium() {
-            const container = document.getElementById('podium-container');
-            container.innerHTML = '';
+        // --- DATABASE LOCALSTORAGE & DASHBOARD GURU ---
+        function saveScoreToStorage(entry) {
+            let data = JSON.parse(localStorage.getItem('allah_quiz_rekap') || '[]');
+            data.push(entry);
+            localStorage.setItem('allah_quiz_rekap', JSON.stringify(data));
+        }
+
+        function renderDashboardTable() {
+            const tbody = document.getElementById('dashboard-table-body');
+            tbody.innerHTML = '';
+            let data = JSON.parse(localStorage.getItem('allah_quiz_rekap') || '[]');
             
-            const results = scores.map((score, index) => ({ team: index + 1, score: score }));
-            results.sort((a, b) => b.score - a.score);
+            if(data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">Belum ada rekap data nilai.</td></tr>`;
+                return;
+            }
 
-            const podiumOrder = [
-                results[1] || null,
-                results[0] || null,
-                results[2] || null,
-                results[3] || null
-            ];
-
-            const heights = ['h-48', 'h-72', 'h-40', 'h-24'];
-            const colors = [
-                'bg-gradient-to-t from-slate-400 to-slate-300',
-                'bg-gradient-to-t from-yellow-500 to-yellow-300 shadow-[0_0_30px_rgba(234,179,8,0.5)]',
-                'bg-gradient-to-t from-amber-700 to-amber-600',
-                'bg-slate-700'
-            ];
-
-            podiumOrder.forEach((res, idx) => {
-                if(!res) return;
-                
-                const col = document.createElement('div');
-                col.className = 'flex flex-col items-center justify-end w-1/4 animate-pop-in';
-                col.style.animationDelay = `${idx * 0.2}s`;
-
-                const badge = document.createElement('div');
-                badge.className = 'mb-2 text-center';
-                badge.innerHTML = `
-                    <div class="text-xs md:text-sm font-bold text-slate-300">KELOMPOK ${res.team}</div>
-                    <div class="text-xl md:text-3xl font-black text-white text-glow">${res.score}</div>
+            data.reverse().forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3 text-slate-400">${row.date}</td>
+                    <td class="p-3 font-bold text-indigo-400">${row.mode}</td>
+                    <td class="p-3 font-bold text-white">${row.name}</td>
+                    <td class="p-3 text-slate-300">${row.class}</td>
+                    <td class="p-3 text-right font-black text-yellow-400 text-lg">${row.score}</td>
                 `;
-
-                const block = document.createElement('div');
-                block.className = `w-full rounded-t-xl ${heights[idx]} ${colors[idx]} flex items-center justify-center border-t border-white/30 relative overflow-hidden`;
-                
-                const rankLabels = ['2ND', '1ST', '3RD', '4TH'];
-                block.innerHTML = `<span class="text-2xl md:text-4xl font-black text-black/20 transform rotate-90">${rankLabels[idx]}</span>`;
-
-                col.appendChild(badge);
-                col.appendChild(block);
-                container.appendChild(col);
+                tbody.appendChild(tr);
             });
+        }
 
+        function showDashboardData() {
+            toggleAdminPanel();
+            navigate('screen-dashboard');
+        }
+
+        function clearAllData() {
+            if(confirm("Apakah Anda yakin ingin menghapus seluruh data rekap nilai siswa?")) {
+                localStorage.removeItem('allah_quiz_rekap');
+                renderDashboardTable();
+                customAlert("Berhasil", "Seluruh data rekap telah dihapus.");
+            }
+        }
+
+        function finishGameSession() {
+            const dateStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            
+            if(mainMode === 'kelompok' && subMode === 'championship') {
+                for(let i=0; i<4; i++) {
+                    saveScoreToStorage({
+                        date: dateStr,
+                        mode: 'Championship',
+                        name: `Kelompok ${i+1}`,
+                        class: 'Kelompok (Proyektor)',
+                        score: scores[i]
+                    });
+                }
+            } else {
+                saveScoreToStorage({
+                    date: dateStr,
+                    mode: mainMode === 'individuu' ? 'Individu' : 'Kelompok (HP)',
+                    name: playerData.name,
+                    class: playerData.class,
+                    score: playerData.score
+                });
+            }
+            navigate('screen-final');
+        }
+
+        // --- FINAL SCREEN & PODIUM ---
+        function buildFinalScreen() {
+            const podium = document.getElementById('podium-container');
+            const summary = document.getElementById('final-summary-box');
+
+            if(mainMode === 'kelompok' && subMode === 'championship') {
+                summary.classList.add('hidden');
+                podium.classList.remove('hidden');
+                podium.innerHTML = '';
+
+                const results = scores.map((s, i) => ({ team: i + 1, score: s })).sort((a, b) => b.score - a.score);
+                const heights = ['h-48', 'h-64', 'h-40', 'h-24'];
+                const colors = ['bg-slate-400', 'bg-yellow-400', 'bg-amber-600', 'bg-slate-700'];
+
+                [results[1], results[0], results[2], results[3]].forEach((res, idx) => {
+                    if(!res) return;
+                    const col = document.createElement('div');
+                    col.className = 'flex flex-col items-center justify-end w-1/4 animate-pop-in';
+                    col.innerHTML = `
+                        <div class="mb-2 text-center">
+                            <div class="text-xs font-bold text-slate-300">KELOMPOK ${res.team}</div>
+                            <div class="text-xl font-black text-white">${res.score}</div>
+                        </div>
+                        <div class="w-full rounded-t-xl ${heights[idx]} ${colors[idx]} flex items-center justify-center font-black text-black/30 text-2xl">${idx+1}</div>
+                    `;
+                    podium.appendChild(col);
+                });
+            } else {
+                podium.classList.add('hidden');
+                summary.classList.remove('hidden');
+                document.getElementById('final-score-val').innerText = playerData.score;
+                document.getElementById('final-player-name').innerText = `${playerData.name} (${playerData.class})`;
+            }
             startConfetti();
         }
 
-        let confettiLoop;
+        // --- CONFETTI ANIMATION ---
         function startConfetti() {
             const canvas = document.getElementById('confetti-canvas');
             const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
             const pieces = [];
             const colors = ['#facc15', '#ef4444', '#3b82f6', '#10b981', '#a855f7'];
 
-            for(let i=0; i<150; i++) {
+            for(let i=0; i<100; i++) {
                 pieces.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height - canvas.height,
-                    w: Math.random() * 10 + 5,
-                    h: Math.random() * 10 + 5,
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5, h: Math.random() * 10 + 5,
                     color: colors[Math.floor(Math.random() * colors.length)],
-                    vy: Math.random() * 3 + 2,
-                    vx: Math.random() * 2 - 1,
-                    rot: Math.random() * 360,
-                    rotV: Math.random() * 5 - 2.5
+                    vy: Math.random() * 3 + 2, vx: Math.random() * 2 - 1
                 });
             }
 
             function render() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 pieces.forEach(p => {
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.rot * Math.PI / 180);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-                    ctx.restore();
-
-                    p.y += p.vy;
-                    p.x += p.vx;
-                    p.rot += p.rotV;
-
-                    if(p.y > canvas.height) {
-                        p.y = -20;
-                        p.x = Math.random() * canvas.width;
-                    }
+                    ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.w, p.h);
+                    p.y += p.vy; p.x += p.vx;
+                    if(p.y > canvas.height) p.y = -20;
                 });
-                confettiLoop = requestAnimationFrame(render);
+                requestAnimationFrame(render);
             }
-            
-            cancelAnimationFrame(confettiLoop);
             render();
-            
-            setTimeout(() => {
-                cancelAnimationFrame(confettiLoop);
-                ctx.clearRect(0,0,canvas.width, canvas.height);
-            }, 10000);
         }
-
-        window.addEventListener('resize', () => {
-            const canvas = document.getElementById('confetti-canvas');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
 
         window.onload = () => {
             phase2Questions.sort(() => 0.5 - Math.random());
             renderBoxGrid();
-            updateScoreDisplay();
         };
     </script>
 </body>
